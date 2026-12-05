@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A0F0A">
+  <title>Dough Me a Favor — Cashier POS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main id="authView" class="auth-view" data-theme="dark">
+    <header class="auth-chrome" aria-label="POS terminal status">
+      <div class="station-identifier">
+        <span id="stationConnectivityIndicator" class="connectivity-dot is-checking" aria-hidden="true"></span>
+        <span>STATION · CASHIER POS</span>
+      </div>
+      <div class="auth-chrome-tools">
+        <time id="authSystemClock" class="auth-system-clock" aria-label="Local system date and time"></time>
+        <button id="themeToggleButton" class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle light and dark mode">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb">
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round"></path>
+              </svg>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20.35 15.35A9 9 0 0 1 8.65 3.65 9 9 0 1 0 20.35 15.35Z" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="auth-content">
+      <section id="welcomeScreen" class="auth-card welcome-card" aria-labelledby="welcomeTitle">
+        <img class="auth-logo" src="../assets/logo-transparent.png" alt="Dough Me a Favor logo">
+        <p class="welcome-kicker">STAFF CASHIER PORTAL</p>
+        <h1 id="welcomeTitle">Welcome to<br><span>Dough Me a Favor</span></h1>
+        <p class="welcome-tagline">Where every bite feels like home</p>
+        <p class="welcome-instruction">Authorized staff, sign in to access the cashier register.</p>
+        <button id="staffLoginButton" class="button button-primary auth-primary-button" type="button">
+          <svg class="button-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Staff Login</span>
+        </button>
+        <div class="demo-access-note"><span aria-hidden="true">🔒</span> SECURE STAFF ACCESS</div>
+      </section>
+
+      <section id="loginScreen" class="auth-card login-card" aria-labelledby="loginTitle" hidden>
+        <div class="login-brand">
+          <img class="login-logo" src="../assets/logo-transparent.png" alt="">
+          <span><strong>Dough Me a Favor</strong><small>Staff Cashier Portal</small></span>
+        </div>
+        <p class="eyebrow">STAFF SIGN IN</p>
+        <h1 id="loginTitle">Welcome back</h1>
+        <p class="login-intro">Sign in with your authorized staff account.</p>
+        <form id="staffLoginForm" class="staff-login-form" novalidate>
+          <div class="login-field">
+            <label for="staffUsername">Username</label>
+            <input id="staffUsername" name="username" type="text" autocomplete="username" placeholder="Enter username" aria-describedby="usernameError" required>
+            <small id="usernameError" class="login-field-error" hidden>Username is required.</small>
+          </div>
+          <div class="login-field">
+            <label for="staffPin">Password</label>
+            <div class="password-input">
+              <input id="staffPin" name="password" type="password" autocomplete="current-password" placeholder="Enter password" aria-describedby="staffPinError" required>
+              <button id="togglePasswordButton" class="password-toggle" type="button" aria-controls="staffPin" aria-pressed="false">Show</button>
+            </div>
+            <small id="staffPinError" class="login-field-error" hidden>Password is required.</small>
+          </div>
+          <p id="loginError" class="login-error" role="alert" hidden></p>
+          <button id="loginSubmitButton" class="button button-primary auth-primary-button" type="submit">
+            <svg class="button-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span id="loginSubmitLabel">Staff Login</span>
+          </button>
+        </form>
+        <button id="backToWelcomeButton" class="back-link" type="button">← Back to welcome</button>
+        <div class="demo-access-note"><span aria-hidden="true">🔒</span> SECURE STAFF ACCESS</div>
+      </section>
+    </div>
+
+    <footer class="auth-status-bar">
+      <p class="auth-connectivity-status" role="status" aria-live="polite">
+        <span id="footerConnectivityIndicator" class="connectivity-dot is-checking" aria-hidden="true"></span>
+        <span id="backendStatusText">Checking backend connection…</span>
+      </p>
+      <span class="auth-footer-brand">Dough Me a Favor · Cashier POS</span>
+    </footer>
+  </main>
+
+  <div id="dashboardView" hidden>
+    <header class="topbar">
+      <div class="topbar-right">
+        <div class="topbar-info">
+          <time id="todayLabel"></time>
+          <span class="staff-session"><span class="staff-session-label">Signed in as</span><strong id="currentStaffName"></strong></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="mobileNavigationToggle" class="button button-quiet navigation-toggle" type="button" aria-expanded="false" aria-controls="posSidebar">Menu</button>
+          <button id="logoutButton" class="button button-logout" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+  <div class="pos-layout">
+    <aside id="posSidebar" class="pos-sidebar" aria-label="Cashier POS navigation">
+      <p class="sidebar-eyebrow">OPERATIONS</p>
+      <button id="newOrderButton" class="button button-primary sidebar-new-order" type="button" aria-expanded="false" aria-controls="newOrderPanel">+ New Order</button>
+      <nav class="primary-navigation" aria-label="Main sections">
+        <button id="administrationNavigation" class="sidebar-link" type="button" data-view-target="administration" hidden>
+          <span class="sidebar-link-title">Administration</span>
+          <small>Staff Management</small>
+        </button>
+        <button class="sidebar-link is-active" type="button" data-view-target="order-lookup" aria-current="page">
+          <span class="sidebar-link-title">Order Lookup</span>
+          <small>Find Customer Order · Payment Recording</small>
+        </button>
+        <div class="sidebar-subnavigation" aria-label="Order lookup actions">
+          <button type="button" data-focus-view="order-lookup" data-focus-target="orderSearchInput">Find Customer Order</button>
+          <button type="button" data-focus-view="order-lookup" data-focus-target="paymentPanel">Payment Recording</button>
+        </div>
+        <button class="sidebar-link" type="button" data-view-target="order-history">
+          <span class="sidebar-link-title">Order History</span>
+          <small>Previous orders and payment records</small>
+        </button>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Verified payments only</strong>
+        <span>Confirm receipt before recording a payment.</span>
+      </div>
+    </aside>
+    <button id="sidebarScrim" class="sidebar-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <main class="page-shell pos-main">
+    <section id="orderLookupView" class="view-panel" data-view-panel="order-lookup" aria-labelledby="orderLookupTitle">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">RESTAURANT OPERATIONS</p>
+          <h1 id="orderLookupTitle" tabindex="-1">Order lookup</h1>
+          <p class="muted">Find customer orders and record verified payments.</p>
+        </div>
+        <div class="page-heading-actions">
+          <article class="metric-card settled-today-kpi" aria-live="polite">
+            <span class="metric-icon metric-cream" aria-hidden="true">₱</span>
+            <div>
+              <p>Settled Today</p>
+              <strong id="settledTodayAmount">—</strong>
+              <small id="settledTodayDate">Payments settled · Asia/Manila</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    <dialog id="newOrderPanel" class="panel new-order-dialog" aria-labelledby="newOrderTitle" aria-modal="true">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CASHIER-ASSISTED ORDER</p>
+          <h2 id="newOrderTitle">New order</h2>
+        </div>
+        <button id="closeNewOrderButton" class="button button-quiet modal-close-button" type="button" aria-label="Close New Order" title="Close" autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="new-order-layout">
+        <section class="product-catalog" aria-labelledby="productCatalogTitle">
+          <div class="catalog-heading">
+            <h3 id="productCatalogTitle">Menu</h3>
+            <button id="retryProductLoadButton" class="button button-quiet" type="button" hidden>Retry loading menu</button>
+          </div>
+          <p id="productCatalogMessage" class="inline-message" role="status" aria-live="polite"></p>
+          <nav id="productCategories" class="category-filters" aria-label="Product categories"></nav>
+          <div id="productMenu" class="product-grid"></div>
+        </section>
+
+        <form id="newOrderForm" class="cart-panel">
+          <h3>Current order</h3>
+          <fieldset class="order-type-fieldset">
+            <legend>Order type</legend>
+            <div class="order-type-options">
+              <label class="order-type-option">
+                <input type="radio" name="newOrderType" value="DINE_IN" required>
+                <span>Dine In</span>
+              </label>
+              <label class="order-type-option">
+                <input type="radio" name="newOrderType" value="TAKE_OUT" required>
+                <span>Takeout</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="method-fieldset order-method-fieldset">
+            <legend>Intended payment method</legend>
+            <label class="method-option">
+              <input type="radio" name="newOrderPaymentMethod" value="CASH" required>
+              <span class="method-icon" aria-hidden="true">₱</span>
+              <span><strong>Cash</strong><small>Can be changed when recording payment</small></span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="newOrderPaymentMethod" value="GCASH">
+              <img class="method-icon gcash-icon" src="../assets/gcash-logo.png" alt="GCash logo">
+              <span><strong>GCash</strong><small>Payment still requires manual verification</small></span>
+            </label>
+          </fieldset>
+          <div id="cartItems" class="cart-items"></div>
+          <p id="cartEmpty" class="cart-empty">Add products from the menu to start an order.</p>
+          <div class="cart-total">
+            <span class="cart-total-label">Estimated total<small>Payable amount</small></span>
+            <strong id="cartTotal">₱0.00</strong>
+          </div>
+          <p id="newOrderMessage" class="inline-message" role="alert" aria-live="polite"></p>
+          <div class="cart-actions">
+            <button id="clearCartButton" class="button button-quiet" type="button" disabled>Clear cart</button>
+            <button id="createCashierOrderButton" class="button button-primary create-order-button" type="submit" disabled>
+              <span class="create-order-label">Create order</span>
+              <kbd class="shortcut-hint">F2</kbd>
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <section class="workspace">
+      <div class="panel order-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ORDER LOOKUP</p>
+            <h2>Find customer order</h2>
+          </div>
+          <span class="step-badge">01</span>
+        </div>
+        <form id="orderSearchForm" class="search-form">
+          <label class="sr-only" for="orderSearchInput">Order number</label>
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="orderSearchInput" type="search" placeholder="Enter order number" autocomplete="off" required>
+          <button class="button button-primary" type="submit">Find order</button>
+        </form>
+        <p class="field-help">Search by the number on the receipt. If a daily number matches multiple dates, choose the correct order below.</p>
+        <div id="lookupCandidates" class="lookup-candidates" hidden>
+          <p id="lookupCandidatesMessage" class="lookup-candidates-message" role="status" aria-live="polite"></p>
+          <div id="lookupCandidateRows" class="lookup-candidate-list"></div>
+        </div>
+        <div id="lookupMessage" class="inline-message" role="status" aria-live="polite"></div>
+        <section class="pending-queue" aria-labelledby="pendingQueueTitle">
+          <div class="pending-queue-heading">
+            <div>
+              <p class="eyebrow">PAYMENT QUEUE</p>
+              <h3 id="pendingQueueTitle">Pending orders</h3>
+            </div>
+            <span id="pendingQueueCount" class="pending-queue-count" aria-label="Pending orders">—</span>
+          </div>
+          <div id="pendingQueueFilters" class="pending-queue-filters" role="group" aria-label="Filter pending orders">
+            <button class="queue-filter is-active" type="button" data-pending-filter="ALL" aria-pressed="true">All pending</button>
+            <button class="queue-filter" type="button" data-pending-filter="DINE_IN" aria-pressed="false">Dine In</button>
+            <button class="queue-filter" type="button" data-pending-filter="TAKE_OUT" aria-pressed="false">Takeout</button>
+          </div>
+          <p id="pendingQueueMessage" class="pending-queue-message" role="status" aria-live="polite">Loading pending orders…</p>
+          <div id="pendingOrderList" class="pending-order-list"></div>
+        </section>
+      </div>
+
+      <div id="paymentPanel" class="panel payment-panel" tabindex="-1">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PAYMENT RECORDING</p>
+            <h2>Payment status</h2>
+          </div>
+          <span class="step-badge">02</span>
+        </div>
+        <div id="orderDetails" class="order-details empty-state">
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <strong>No order selected</strong>
+          <span>Search for an order or select a pending order from the queue.</span>
+        </div>
+        <p id="paymentAttemptNotice" class="payment-attempt-notice" role="status" aria-live="polite" hidden></p>
+        <form id="paymentForm" class="payment-form" hidden>
+          <div class="amount-due">
+            <span>Exact amount due</span>
+            <strong id="amountDue">₱0.00</strong>
+          </div>
+          <fieldset class="method-fieldset">
+            <legend>Payment method</legend>
+            <label class="method-option">
+              <input type="radio" name="paymentMethod" value="CASH">
+              <span class="method-icon" aria-hidden="true">₱</span>
+              <span><strong>Cash</strong><small>Enter amount received</small></span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="paymentMethod" value="GCASH">
+              <img class="method-icon gcash-icon" src="../assets/gcash-logo.png" alt="GCash logo">
+              <span><strong>GCash</strong><small>Verify receipt through the authorized account</small></span>
+            </label>
+          </fieldset>
+          <div id="cashFields" class="method-fields" hidden>
+            <label for="cashReceived">Amount received</label>
+            <div class="currency-input"><span>₱</span><input id="cashReceived" type="number" min="0" max="9999999999.99" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            <div class="change-row"><span>Change</span><strong id="cashChange">₱0.00</strong></div>
+            <p id="cashError" class="field-error" role="status"></p>
+          </div>
+          <div id="gcashFields" class="method-fields gcash-fields" hidden>
+            <label for="gcashReference">GCash reference number</label>
+            <input id="gcashReference" type="text" maxlength="100" autocomplete="off" placeholder="Enter transaction reference">
+            <label class="checkbox-row"><input id="gcashManuallyVerified" type="checkbox"><span>I verified receipt through the authorized GCash account</span></label>
+            <p id="gcashError" class="field-error" role="status"></p>
+          </div>
+          <button id="reviewPaymentButton" class="button button-primary button-full" type="submit" disabled>Record payment</button>
+          <p class="payment-disclaimer">A GCash reference number alone is not proof of receipt.</p>
+        </form>
+        <div id="paymentSuccess" class="payment-success" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+    </section>
+
+    <section id="staffManagement" class="panel staff-management view-panel" data-view-panel="administration" aria-labelledby="staffManagementTitle" hidden>
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2 id="staffManagementTitle" tabindex="-1">Staff management</h2>
+        </div>
+        <button id="refreshStaffButton" class="button button-quiet" type="button">Refresh list</button>
+      </div>
+      <p class="staff-management-intro">Create staff accounts and manage their roles and access.</p>
+      <p id="staffManagementMessage" class="inline-message" role="status" aria-live="polite"></p>
+      <div id="staffListLoading" class="staff-list-state" role="status">Loading staff accounts…</div>
+      <div id="staffListError" class="staff-list-state error" role="alert" hidden></div>
+      <div id="staffListEmpty" class="staff-list-state" hidden>No staff accounts found.</div>
+      <div class="table-wrap staff-table-wrap">
+        <table class="staff-table">
+          <thead>
+            <tr><th>Username</th><th>Display name</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="staffRows"></tbody>
+        </table>
+      </div>
+      <form id="staffCreateForm" class="staff-create-form">
+        <h3>Add staff account</h3>
+        <div class="staff-form-grid">
+          <div class="login-field">
+            <label for="newStaffUsername">Username</label>
+            <input id="newStaffUsername" name="username" type="text" minlength="3" maxlength="64" pattern="[A-Za-z0-9._-]+" autocomplete="off" required>
+          </div>
+          <div class="login-field">
+            <label for="newStaffDisplayName">Display name</label>
+            <input id="newStaffDisplayName" name="display_name" type="text" maxlength="100" required>
+          </div>
+          <div class="login-field">
+            <label for="newStaffRole">Role</label>
+            <select id="newStaffRole" name="role" required>
+              <option value="CASHIER">Cashier</option>
+              <option value="KITCHEN">Kitchen</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+          <div class="login-field">
+            <label for="newStaffPassword">Initial password</label>
+            <input id="newStaffPassword" name="password" type="password" autocomplete="new-password" required>
+            <small class="field-help">Use 12–72 UTF-8 bytes.</small>
+          </div>
+        </div>
+        <button id="createStaffButton" class="button button-primary" type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section id="orderHistoryView" class="view-panel" data-view-panel="order-history" aria-labelledby="orderHistoryTitle" hidden>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">PREVIOUS ORDERS &amp; PAYMENTS</p>
+          <h1 id="orderHistoryTitle" tabindex="-1">Order history</h1>
+          <p class="muted">Review backend orders and open an order to see its recorded payment details.</p>
+        </div>
+      </section>
+      <section class="metrics" aria-label="Order summary">
+        <article class="metric-card">
+          <span class="metric-icon metric-brown" aria-hidden="true">▤</span>
+          <div><p>Total orders</p><strong id="metricTotalOrders">0</strong><small>Backend orders</small></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-orange" aria-hidden="true">◷</span>
+          <div><p>Pending payments</p><strong id="metricPending">0</strong><small>Awaiting cashier</small></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-red" aria-hidden="true">✓</span>
+          <div><p>Paid orders</p><strong id="metricPaid">0</strong><small>Backend status</small></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon metric-cream" aria-hidden="true">₱</span>
+          <div><p>Today's sales</p><strong id="metricSales">—</strong><small>Unavailable: no payment timestamps</small></div>
+        </article>
+      </section>
+      <section class="panel history-panel" aria-labelledby="orderHistoryTitle">
+        <div class="panel-heading history-heading">
+          <div>
+            <p class="eyebrow">RECENT ACTIVITY</p>
+            <h2>Previous orders</h2>
+          </div>
+          <label class="history-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Filter order history by order number or date</span>
+            <input id="historySearchInput" type="search" placeholder="Filter by order number or date">
+          </label>
+        </div>
+        <div class="history-filters">
+          <div id="historyStatusFilters" class="history-status-filters" role="group" aria-label="Filter by payment status">
+            <button class="history-filter is-active" type="button" data-history-status="ALL" aria-pressed="true">All orders</button>
+            <button class="history-filter" type="button" data-history-status="PENDING" aria-pressed="false">Pending payment</button>
+            <button class="history-filter" type="button" data-history-status="PAID" aria-pressed="false">Paid</button>
+          </div>
+          <label class="history-type-filter">
+            <span>Order type</span>
+            <select id="historyOrderTypeFilter">
+              <option value="ALL">All types</option>
+              <option value="DINE_IN">Dine In</option>
+              <option value="TAKE_OUT">Take Out</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>Order</th><th>Date &amp; time</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+          <div id="historyEmpty" class="history-empty" hidden>No orders match this search.</div>
+        </div>
+        <p id="orderDataMessage" class="inline-message" role="status" aria-live="polite"></p>
+        <div id="orderRefreshRetry" class="refresh-retry" role="status" aria-live="polite" hidden>
+          <span id="orderRefreshMessage"></span>
+          <button id="retryOrderRefreshButton" class="button button-quiet" type="button">Retry order refresh</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>Dough Me a Favor · Cashier POS</span>
+      <span>Successful payments are attributed to the signed-in staff member.</span>
+    </footer>
+  </main>
+  </div>
+
+  <div id="paymentConfirmDialog" class="dialog-backdrop" hidden>
+    <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogMessage">
+      <span class="dialog-check" aria-hidden="true">✓</span>
+      <p class="eyebrow">FINAL CONFIRMATION</p>
+      <h2 id="confirmDialogTitle">Record this payment?</h2>
+      <p id="confirmDialogMessage"></p>
+      <p id="paymentConfirmError" class="field-error payment-attempt-message" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button id="cancelPaymentButton" class="button button-quiet" type="button">Go back</button>
+        <button id="confirmPaymentButton" class="button button-primary" type="button">Confirm payment</button>
+      </div>
+      <small>Confirm only after receiving the payment and verifying any GCash transaction.</small>
+    </section>
+  </div>
+  <div id="receiptDialog" class="dialog-backdrop receipt-backdrop" hidden>
+    <section class="receipt-dialog" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <article id="receiptPaper" class="receipt-paper">
+        <header class="receipt-header">
+          <img src="../assets/logo.png" alt="Dough Me a Favor logo">
+          <h2>Dough Me a Favor</h2>
+          <p id="receiptTitle">CASHIER PAYMENT RECEIPT</p>
+        </header>
+        <div class="receipt-divider"></div>
+        <dl class="receipt-meta">
+          <div><dt>Order number</dt><dd id="receiptOrderNumber"></dd></div>
+          <div><dt>Transaction date</dt><dd id="receiptDateTime"></dd></div>
+          <div><dt>Order type</dt><dd id="receiptOrderType"></dd></div>
+          <div><dt>Cashier</dt><dd id="receiptCashier"></dd></div>
+        </dl>
+        <div class="receipt-divider"></div>
+        <div class="receipt-items-wrap">
+          <table class="receipt-items">
+            <thead>
+              <tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody id="receiptItems"></tbody>
+          </table>
+        </div>
+        <div class="receipt-divider"></div>
+        <dl class="receipt-totals">
+          <div><dt>Subtotal</dt><dd id="receiptSubtotal"></dd></div>
+          <div class="receipt-grand-total"><dt>Total amount</dt><dd id="receiptTotal"></dd></div>
+        </dl>
+        <div class="receipt-divider"></div>
+        <dl class="receipt-meta receipt-payment-meta">
+          <div><dt>Payment method</dt><dd id="receiptPaymentMethod"></dd></div>
+          <div id="receiptCashReceivedRow"><dt>Amount received</dt><dd id="receiptCashReceived"></dd></div>
+          <div id="receiptChangeRow"><dt>Change</dt><dd id="receiptChange"></dd></div>
+          <div><dt>Payment status</dt><dd><span class="receipt-paid-status">PAID</span></dd></div>
+        </dl>
+        <p class="receipt-thank-you">Thank you for dining with us!</p>
+        <p class="receipt-demo-note">RECORD COPY · Not a tax invoice</p>
+      </article>
+      <div id="receiptRefreshNotice" class="refresh-retry" role="status" aria-live="polite" hidden>
+        <span id="receiptRefreshMessage"></span>
+        <button id="receiptRetryOrderRefreshButton" class="button button-quiet" type="button">Retry order refresh</button>
+      </div>
+      <div class="receipt-actions">
+        <button id="receiptCloseButton" class="button button-quiet" type="button">Close</button>
+        <button id="receiptPrintButton" class="button button-primary" type="button">Print Receipt</button>
+      </div>
+    </section>
+  </div>
+  </div>
+
+  <script>window.DMF_API_BASE_URL = window.DMF_API_BASE_URL || 'http://127.0.0.1:3000';</script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

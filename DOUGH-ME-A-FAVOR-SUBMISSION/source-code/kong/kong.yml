@@ -1,0 +1,44 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: frontend-apps
+    url: http://frontend:8080
+    routes:
+      - name: customer-kiosk
+        paths:
+          - /customer-kiosk
+        strip_path: false
+      - name: cashier-pos
+        paths:
+          - /cashier-pos
+        strip_path: false
+      - name: kitchen-view
+        paths:
+          - /kitchen-view
+        strip_path: false
+      - name: customer-order-display
+        paths:
+          - /customer-order-display
+        strip_path: false
+      - name: gateway-runtime-config
+        paths:
+          - /docker/gateway-runtime-config.js
+        strip_path: false
+      - name: shared-assets
+        paths:
+          - /assets
+        strip_path: false
+
+  - name: backend-api
+    url: http://backend:3000
+    routes:
+      - name: api
+        paths:
+          - /api
+        methods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+        strip_path: false

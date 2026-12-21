@@ -1,0 +1,34 @@
+DOUGH ME A FAVOR — BACKEND TEST EVIDENCE
+Test date: 2026-12-18
+Runtime: Node.js v26.13.0
+Command: npm test
+Test runner: node --test
+
+MAIN PROJECT BACKEND
+Path: Dough Me A Favor\backend
+Tests: 149
+Passed: 149
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Result: PASS
+
+REFRESHED SUBMISSION BACKEND
+Path: DOUGH-ME-A-FAVOR-SUBMISSION\source-code\backend
+Tests: 149
+Passed: 149
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Result: PASS
+
+Submission preparation performed before the second run:
+- Backed up the previous source-code folder to source-code-before-refresh-20261218.
+- Refreshed the sanitized submission source folders from the current main project.
+- Included the canonical database/schema.sql at source-code/database/schema.sql because the backend tests resolve that path relative to the source-code root.
+- Excluded backend .env, .env.test, backup files, node_modules, and .git from the source refresh.
+- Verified that the only backend .env-prefixed file in the refreshed submission source is the placeholder .env.example.
+
+No production database migration, order, payment, or ERPNext transaction was run as part of this test suite. The migration tests use disposable PostgreSQL 18 databases as defined by the test suite.
+
+This evidence records automated backend tests only. It does not prove the clean-install deployment workflow or a separate-host end-to-end order workflow.

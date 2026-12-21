@@ -1,0 +1,38 @@
+DOUGH ME A FAVOR — CLEAN DATABASE BOOTSTRAP VALIDATION
+Date: 2026-12-18
+Host: Main Acer LAPTOP-OJ3BVNGQ
+PostgreSQL image: postgres:18
+Database: dmf_test (isolated disposable instance only)
+Container: dmf-bootstrap-validation-20261218
+Host binding: 127.0.0.1:55441
+Named volume: dmf_bootstrap_validation_20261218
+
+SAFETY BOUNDARY
+- New temporary PostgreSQL 18 container and dedicated named volume.
+- Existing dmf-postgres (127.0.0.1:5432) and dmf-postgres-test-persistent (127.0.0.1:5433) were not changed.
+- No production database, live order, payment, staff account, or ERPNext record was accessed for writes.
+- Only the repository's 20 sample products were seeded.
+
+RESULT SUMMARY
+- Fresh PostgreSQL 18 startup: PASS.
+- Canonical database/schema.sql: PASS.
+- Canonical database/seed.sql: PASS (20 products inserted).
+- Existing database/baseline-staging.sql adoption for migrations 001–003: PASS.
+- Direct migration runner after schema.sql + seed.sql: BLOCKED at migration 002 because order_idempotency_keys already exists in schema.sql.
+- Migration runner after existing baseline-staging adoption: BLOCKED at migration 004 because recorded_by_staff_user_id and migration 004 payment-recording objects already exist in schema.sql.
+- Isolated diagnostic only: after verifying migration 004 payment-recording objects are already present in schema.sql, migration version 4 was manually recorded in the disposable database schema_migrations table. No source code was edited.
+- Canonical migration runner then applied migrations 005–011 successfully.
+- Migration runner second pass: PASS (idempotent).
+- Backend db.js read-only connection smoke test: PASS; connected to dmf_test and read 20 products.
+
+FINAL ISOLATED DATABASE STATE
+- schema_migrations entries: 11 (versions 1–11).
+- products: 20; products with ERPNext item code: 20.
+- orders: 0; payments: 0; staff_users: 0.
+- Required final order columns present: display_order_date, display_order_number, created_by_staff_user_id, collected_at, collected_by_staff_user_id.
+- products.erpnext_item_code present.
+
+BOOTSTRAP ISSUE REQUIRING SOURCE FIX
+The current schema.sql already contains structures from migrations 001–004, while database/baseline-staging.sql records only versions 001–003. Running the migration runner directly after schema.sql conflicts at migration 002; using the existing baseline-staging.sql then conflicts at migration 004. A repeatable clean first-install sequence needs a reviewed baseline adoption for migration 004 (with structural checks proving the payment-recording objects are already present) before running migrations 005–011.
+
+Do not mark clean-install bootstrap as fully passed until that source-level bootstrap sequence is corrected, reviewed, and rerun from a new empty volume. No source migration or baseline script was modified during this validation.

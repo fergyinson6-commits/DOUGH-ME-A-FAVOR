@@ -1,0 +1,24 @@
+{
+  "name": "dmf-backend",
+  "version": "1.0.0",
+  "description": "Dough Me a Favor backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --use-system-ca server.js",
+    "start:staging": "node start-staging.js",
+    "start:kds:staging": "node start-kds-staging.js",
+    "dev": "node --use-system-ca --watch server.js",
+    "migrate": "node migrate.js",
+    "bootstrap-admin": "node bootstrap-admin.js",
+    "reset-admin-password": "node reset-admin-password.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "pg": "^8.16.3"
+  }
+}

@@ -1,0 +1,270 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5EFE6">
+  <meta name="color-scheme" content="light">
+
+  <title>Dough Me a Favor — Order Status</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="display-app">
+
+    <!-- TOP HEADER -->
+    <header class="display-header">
+      <div class="brand-lockup">
+        <img
+          class="brand-logo"
+          src="../assets/logo-transparent.png"
+          alt="Dough Me a Favor logo"
+        >
+
+        <div class="brand-copy">
+          <p class="brand-name">DOUGH ME A FAVOR</p>
+          <h1>ORDER STATUS</h1>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <time
+          id="liveDateTime"
+          class="live-clock"
+          aria-label="Current date and time"
+        ></time>
+
+        <div
+          id="connectionBadge"
+          class="connection-badge"
+          data-state="checking"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span
+            id="connectionDot"
+            class="connection-dot"
+            aria-hidden="true"
+          ></span>
+
+          <span id="connectionLabel">CONNECTING</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- LIVE FEED STATUS -->
+    <section class="feed-status" aria-label="Order feed status">
+      <p
+        id="feedMessage"
+        role="status"
+        aria-live="polite"
+      >
+        Connecting to the order feed…
+      </p>
+
+      <p class="last-updated">
+        Last updated
+        <time id="lastUpdated">—</time>
+      </p>
+    </section>
+
+    <!-- ORDER BOARD -->
+    <main
+      id="orderBoard"
+      class="order-board"
+      aria-busy="true"
+    >
+
+      <!-- INITIAL LOADING / ERROR STATE -->
+      <div
+        id="initialState"
+        class="initial-state"
+        role="status"
+      >
+        <span
+          class="loading-spinner"
+          aria-hidden="true"
+        ></span>
+
+        <p id="initialMessage">
+          Loading today’s orders…
+        </p>
+      </div>
+
+      <!-- LIVE TWO-COLUMN BOARD -->
+      <div
+        id="orderColumns"
+        class="order-columns"
+        hidden
+      >
+
+        <!-- PREPARING -->
+        <section
+          class="order-column preparing-column"
+          aria-labelledby="preparingHeading"
+        >
+          <header class="column-header">
+            <div class="column-title">
+
+              <span
+                class="column-symbol"
+                aria-hidden="true"
+              >
+                01
+              </span>
+
+              <div class="column-heading-copy">
+                <h2 id="preparingHeading">
+                  PREPARING
+                </h2>
+
+                <p>
+                  Freshly crafted in our kitchen
+                </p>
+              </div>
+            </div>
+
+            <span
+              class="order-count"
+              aria-label="Orders preparing"
+              role="status"
+            >
+              <span id="preparingCount">0</span>
+            </span>
+          </header>
+
+          <div class="column-content">
+
+            <div
+              id="preparingGrid"
+              class="order-grid"
+              role="list"
+              aria-label="Orders being prepared"
+              hidden
+            ></div>
+
+            <div
+              id="preparingEmpty"
+              class="empty-state"
+              hidden
+            >
+              <span
+                class="empty-symbol"
+                aria-hidden="true"
+              >
+                ✦
+              </span>
+
+              <p>No orders being prepared</p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PLEASE COLLECT -->
+        <section
+          class="order-column collect-column"
+          aria-labelledby="collectHeading"
+        >
+          <header class="column-header">
+            <div class="column-title">
+
+              <span
+                class="column-symbol"
+                aria-hidden="true"
+              >
+                02
+              </span>
+
+              <div class="column-heading-copy">
+                <h2 id="collectHeading">
+                  PLEASE COLLECT
+                </h2>
+
+                <p>
+                  Ready at the pickup counter
+                </p>
+              </div>
+            </div>
+
+            <span
+              class="order-count"
+              aria-label="Orders ready for collection"
+              role="status"
+            >
+              <span id="collectCount">0</span>
+            </span>
+          </header>
+
+          <div class="column-content">
+
+            <div
+              id="collectGrid"
+              class="order-grid"
+              role="list"
+              aria-label="Orders ready for collection"
+              hidden
+            ></div>
+
+            <div
+              id="collectEmpty"
+              class="empty-state"
+              hidden
+            >
+              <span
+                class="empty-symbol"
+                aria-hidden="true"
+              >
+                ✦
+              </span>
+
+              <p>No orders ready for collection</p>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- STORE TAGLINE -->
+    <footer
+      class="display-footer"
+      aria-label="Store tagline"
+    >
+      <div class="tagline-marquee-wrap">
+        <div class="tagline-marquee-track">
+          <p>
+            Thank you for choosing Dough Me a Favor!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- GATEWAY RUNTIME CONFIGURATION -->
+  <script src="/docker/gateway-runtime-config.js"></script>
+
+  <script>
+    window.DMF_API_BASE_URL =
+      window.DMF_API_BASE_URL || "http://127.0.0.1:3000";
+  </script>
+
+  <!-- LIVE ORDER DISPLAY -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>

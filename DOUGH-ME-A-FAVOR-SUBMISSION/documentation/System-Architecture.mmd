@@ -1,0 +1,41 @@
+flowchart TB
+  subgraph L1["LAPTOP 1 — ACER / DMF CORE + KONG CE"]
+    Kong["Kong CE 3.9 — DB-less HTTPS gateway :8443"]
+    Nginx["Nginx — four frontend applications"]
+    API["Express Backend API"]
+    DB[("PostgreSQL 18 — DMF orders and payments")]
+    Kiosk["Customer Kiosk — browser client"]
+    Kiosk -->|"Private HTTPS"| Kong
+    Kong -->|"Frontend paths"| Nginx
+    Kong -->|"/api"| API
+    API --> DB
+  end
+
+  subgraph L2["LAPTOP 2 — DELL / ERPNext + CASHIER WORKSTATION"]
+    ERP["ERPNext 16 REST API"]
+    HRMS["Frappe HRMS"]
+    Maria[("MariaDB — ERPNext database")]
+    Cashier["Cashier POS — browser client"]
+    ERP --> Maria
+    HRMS --> Maria
+  end
+
+  subgraph L3["LAPTOP 3 — KITCHEN WORKSTATION"]
+    Kitchen["Kitchen View — browser client"]
+  end
+
+  subgraph L4["LAPTOP 4 — CUSTOMER DISPLAY WORKSTATION"]
+    Display["Customer Order Display — browser client"]
+  end
+
+  Cashier -->|"Private HTTPS"| Kong
+  Kitchen -->|"Private HTTPS"| Kong
+  Display -->|"Private HTTPS"| Kong
+  API <-->|"Authenticated HTTPS REST API only"| ERP
+
+  classDef core fill:#e8f0fe,stroke:#2457a7,color:#142d4e
+  classDef client fill:#f4f4f5,stroke:#666,color:#222
+  classDef erp fill:#e8f5e9,stroke:#2e7d32,color:#173d1b
+  class Kong,Nginx,API,DB core
+  class Kiosk,Cashier,Kitchen,Display client
+  class ERP,HRMS,Maria erp

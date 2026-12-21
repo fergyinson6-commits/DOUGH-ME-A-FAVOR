@@ -1,0 +1,39 @@
+﻿DOUGH ME A FAVOR — CLEAN DATABASE BOOTSTRAP VALIDATION (RETEST)
+Date: 2026-12-18
+Host: Main Acer LAPTOP-OJ3BVNGQ
+PostgreSQL image: postgres:18
+Database: dmf_test (disposable isolated instance)
+Container: dmf-bootstrap-validation-20261218c
+Host binding: 127.0.0.1:55450
+Named volume: dmf_bootstrap_validation_20261218c
+
+SAFETY
+- Fresh empty PostgreSQL 18 container and named volume.
+- Existing dmf-postgres on 5432 and dmf-postgres-test-persistent on 5433 were not modified.
+- No live DMF orders, payments, staff accounts, or ERPNext records were written.
+- Only 20 sample products from database/seed.sql were inserted.
+
+BOOTSTRAP STEPS — ALL PASS
+1. Fresh PostgreSQL 18 readiness: PASS.
+2. database/schema.sql: PASS.
+3. database/seed.sql: PASS (20 products).
+4. Updated database/baseline-staging.sql: PASS. Structural guards verified migration 001 columns, migration 002 idempotency table and key constraints, migration 003 staff/session tables and indexes, and migration 004 payment columns, constraints, foreign key, and indexes. It then adopted versions 1–4 in schema_migrations.
+5. Canonical backend/migrate.js applied migrations 005–011: PASS.
+6. Canonical backend/migrate.js second run: PASS (idempotent; Migration check complete).
+
+FINAL DATABASE ASSERTIONS
+- schema_migrations: 11 entries, versions 1–11.
+- products: 20; products with erpnext_item_code: 20.
+- orders: 0; payments: 0; staff_users: 0.
+- Required orders columns: display_order_date, display_order_number, created_by_staff_user_id, collected_at, collected_by_staff_user_id.
+- products.erpnext_item_code present.
+
+SOURCE CHANGES
+- Updated database/baseline-staging.sql with structural assertions and migration-004 adoption.
+- Previous baseline preserved as database/baseline-staging.sql.before-migration-004-fix-20261218.
+- Submission source-code/database now includes baseline-staging.sql and seed.sql; baseline SHA-256 matches the main project copy.
+- No migration SQL files were changed.
+
+RESULT
+Clean database bootstrap and migration sequence: PASS on isolated PostgreSQL 18.
+This proves the database bootstrap path only; separate-machine full-stack deployment and isolated end-to-end order workflow remain outstanding.

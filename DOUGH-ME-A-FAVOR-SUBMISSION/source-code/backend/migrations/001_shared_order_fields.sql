@@ -1,0 +1,11 @@
+ALTER TABLE orders
+  ADD COLUMN IF NOT EXISTS payment_method TEXT,
+  ADD COLUMN IF NOT EXISTS subtotal NUMERIC(12, 2);
+
+ALTER TABLE order_items
+  ADD COLUMN IF NOT EXISTS product_name TEXT,
+  ADD COLUMN IF NOT EXISTS variation TEXT;
+
+ALTER TABLE payments
+  ADD COLUMN IF NOT EXISTS amount_received NUMERIC(12, 2),
+  ADD COLUMN IF NOT EXISTS change_amount NUMERIC(12, 2);
